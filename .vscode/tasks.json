@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open Website in Browser",
+      "type": "shell",
+      "command": "open",
+      "args": ["http://localhost:3000/home.html"],
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}
