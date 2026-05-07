@@ -11,14 +11,14 @@
         body{font-family:'Montserrat',Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;background-image:linear-gradient(180deg, rgba(7,26,43,0.6), rgba(7,26,43,0.72)),url('assets/pics/offshorepic.png');background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);-webkit-font-smoothing:antialiased}
         .site-header{position:relative;z-index:1100;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));border-bottom:1px solid rgba(45,212,191,0.25);backdrop-filter:blur(4px)}
         .container{max-width:1100px;margin:0 auto;padding:0 20px}
-        .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-        .brand{font-weight:700;color:var(--accent);letter-spacing:0.2px;display:flex;align-items:center;gap:12px;margin-left:-3cm;--logo-scale:4.5}
-        .logo-link{position:relative;display:inline-block}
+        .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0;min-width:0}
+        .brand{font-weight:700;color:var(--accent);letter-spacing:0.2px;display:flex;align-items:center;gap:12px;margin-left:0;min-width:0;flex:0 1 auto}
+        .logo-link{position:relative;display:inline-flex;align-items:center;max-width:min(42vw,280px)}
         .logo-link::after{display:none}
-        .site-logo{height:84px;width:auto;display:block;object-fit:contain;border-radius:16px;filter:none}
+        .site-logo{height:clamp(46px,7vw,84px);width:auto;max-width:100%;display:block;object-fit:contain;border-radius:16px;filter:none}
         .brand-text{font-size:20px;font-weight:700;color:var(--accent);letter-spacing:1px}
-        @media (max-width:900px){.site-logo{height:68px}.brand-text{font-size:18px}}
-        @media (max-width:700px){.site-logo{height:52px}.brand-text{font-size:16px}}
+        @media (max-width:900px){.brand-text{font-size:18px}}
+        @media (max-width:700px){.logo-link{max-width:54vw}.brand-text{font-size:16px}}
         .nav-links{display:flex;gap:14px}
         .nav-links a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all 160ms ease}
         .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.02)}
