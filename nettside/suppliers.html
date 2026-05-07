@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Suppliers — Videosystem AS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#071a2b;--panel:#06202a;--muted:#b9c6d4;--text:#e6f0f6;--accent:#2dd4bf;--chip:#0f2235}
+        html{scroll-behavior:smooth}
+        body{font-family:'Montserrat',Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;background-image:linear-gradient(180deg, rgba(7,26,43,0.54), rgba(7,26,43,0.70)),url('assets/pics/offshorepic.png');background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);-webkit-font-smoothing:antialiased}
+        .site-header{position:relative;z-index:1100;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));border-bottom:1px solid rgba(45,212,191,0.25);backdrop-filter:blur(4px)}
+        .container{max-width:1100px;margin:0 auto;padding:0 20px}
+        .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+        .brand{font-weight:700;color:var(--accent);letter-spacing:0.2px;display:flex;align-items:center;gap:12px;margin-left:-3cm;--logo-scale:4.5}
+        .logo-link{position:relative;display:inline-block}
+        .logo-link::after{display:none}
+        .site-logo{height:84px;width:auto;display:block;object-fit:contain;border-radius:16px;filter:none}
+        @media (max-width:900px){.site-logo{height:68px}}
+        @media (max-width:700px){.site-logo{height:52px}}
+        .nav-links{display:flex;gap:14px}
+        .nav-links a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all 160ms ease}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+        .nav-links .contact-nav{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.24);color:var(--text)}
+        .nav-links .contact-nav:hover{background:rgba(255,255,255,0.14);color:var(--text)}
+
+        main.container{padding:18px 20px}
+        .suppliers-stack{display:flex;flex-direction:column;align-items:center;gap:1.5cm;padding:16px 0 30px}
+        .supplier-box{width:25cm;min-height:1.8cm;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));border:1px solid rgba(255,255,255,0.12);border-radius:12px;color:var(--text);font-size:16px;font-weight:600;letter-spacing:0.2px;box-shadow:0 6px 18px rgba(2,6,23,0.20);backdrop-filter:blur(4px);transition:transform 220ms ease,box-shadow 220ms ease}
+        .supplier-box:hover{transform:scale(1.04);box-shadow:0 0 16px rgba(45,212,191,0.35),0 0 34px rgba(45,212,191,0.2)}
+        .supplier-box--detailed{display:block;min-height:auto;padding:18px 20px;text-align:left}
+        .supplier-top{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+        .supplier-image{width:150px;height:auto;display:block;border-radius:4px;object-fit:contain}
+        .supplier-image--placeholder{width:150px;min-height:110px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:linear-gradient(180deg, rgba(15,34,53,0.9), rgba(7,26,43,0.88));color:#fff;font-size:26px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase}
+        .supplier-title{margin:0 0 10px;font-size:24px;line-height:1.2;color:#fff}
+        .supplier-description{margin:0 0 12px;font-size:14px;line-height:1.55;color:#dbe7f2;font-weight:500}
+        .supplier-points{margin:0 0 12px 18px;padding:0;color:#dbe7f2;font-size:14px;line-height:1.5;font-weight:500}
+        .supplier-points li{margin:0 0 6px}
+        .supplier-divider{height:1px;background:rgba(138,169,207,0.32);margin:12px 0}
+        .supplier-iso{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+        .supplier-iso span{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(15,34,53,0.78);border:1px solid rgba(87,134,187,0.38);color:#c8d7e6;font-size:12px;font-weight:600}
+
+
+        .site-footer{padding:20px 0 28px;margin-top:60px;margin-left:calc(-50vw + 50%);width:100vw;padding-left:20px;padding-right:20px;border-top:1px solid rgba(45,212,191,0.25);background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));backdrop-filter:blur(4px)}
+        .footer-box{max-width:1100px;margin:0 auto;background:transparent;border:none;border-radius:0;padding:0}
+        .footer-title{margin:0 0 20px 0;color:var(--text);font-size:16px;font-weight:700;grid-column:1/-1;justify-self:center;text-align:center}
+        .footer-content{display:grid;grid-template-columns:auto 1fr auto;justify-content:start;align-items:start;column-gap:80px;row-gap:12px;width:100%}
+        .footer-links{grid-column:1;grid-row:2}
+        .footer-contact{grid-column:3;grid-row:2;justify-self:start}
+        .footer-links,.footer-contact{display:grid;gap:4px}
+        .footer-links a,.footer-contact a{color:#9fb4c8;text-decoration:none;font-size:16px}
+        .footer-heading-link{color:var(--text) !important}
+        .footer-links a:hover,.footer-contact a:hover{color:var(--text)}
+        .footer-contact p{margin:0;color:#9fb4c8;font-size:16px}
+        .footer-accreditations{text-align:center;color:var(--text);font-size:16px;font-weight:600;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.02)}
+        .accreditations-container{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+        .accreditation-badge{max-height:80px;max-width:120px;width:auto;height:auto;opacity:1;transition:all 300ms ease;cursor:pointer}
+        .accreditation-badge:hover{transform:scale(1.02);filter:drop-shadow(0 0 8px rgba(45,212,191,0.5)) drop-shadow(0 0 16px rgba(45,212,191,0.25))}
+        .copyright{text-align:center;color:#9fb4c8;font-size:13px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.02);transition:color 180ms ease,text-shadow 180ms ease}
+        .copyright:hover{color:var(--text);text-shadow:0 0 8px rgba(45,212,191,0.5),0 0 18px rgba(45,212,191,0.28)}
+
+        @media (max-width:1200px){
+        }
+        @media (max-width:900px){
+            .brand{margin-left:0}
+            main.container{padding:20px}
+            .supplier-top{grid-template-columns:1fr}
+            .supplier-image{width:130px}
+        }
+        @media (max-width:700px){
+            .nav-links{gap:8px}
+            .nav-links a{padding:8px 9px;font-size:13px}
+            .footer-content{grid-template-columns:1fr;gap:14px}
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+        <div class="brand">
+            <a href="home.html" aria-label="Go to home page" class="logo-link">
+                <img src="assets/pics/logopng.png" alt="Videosystem AS logo" class="site-logo" id="siteLogo">
+            </a>
+        </div>
+        <nav>
+            <div id="primary-navigation" class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="suppliers.html">Suppliers</a>
+                <a href="references.html">References</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="contact.html" class="contact-nav">Contact us</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="suppliers-stack" aria-label="Supplier boxes">
+        <div class="supplier-box supplier-box--detailed">
+            <div class="supplier-top">
+                <img src="assets/pics/barcologo.png" alt="Barco logo" class="supplier-image">
+                <div>
+                    <h3 class="supplier-title">Barco</h3>
+                    <p class="supplier-description">A global leader in professional visualization solutions, Barco delivers innovative display technologies and collaborative solutions for various industries. Their comprehensive product portfolio includes state-of-the-art visualization systems for control rooms, meeting spaces, and professional environments, ensuring optimal visual performance and reliability in mission-critical applications.</p>
+                    <ul class="supplier-points">
+                        <li>Laser Projector Walls - State-of-the-art projection technology</li>
+                        <li>LCD Video Walls - Seamless, high-resolution displays</li>
+                        <li>LED Video Walls - Bright, energy-efficient solutions</li>
+                        <li>Rear Projection Walls - Perfect for 24/7 control rooms</li>
+                        <li>Meeting Room Technology - Advanced collaboration solutions</li>
+                    </ul>
+                    <div class="supplier-divider" aria-hidden="true"></div>
+                    <div class="supplier-iso">
+                        <span>ISO 9001:2015</span>
+                        <span>ISO 14001:2015</span>
+                        <span>ISO 27001:2013</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="supplier-box supplier-box--detailed">
+            <div class="supplier-top">
+                <img src="assets/pics/aesys.png" alt="Aesys logo" class="supplier-image">
+                <div>
+                    <h3 class="supplier-title">Aesys</h3>
+                    <p class="supplier-description">Aesys specializes in innovative display solutions and dynamic messaging systems. Their expertise spans across transportation, industrial, and urban infrastructure sectors, providing reliable and highly visible information display systems that enhance communication and safety.</p>
+                    <ul class="supplier-points">
+                        <li>Dynamic Message Signs - Advanced LED display technology</li>
+                        <li>Variable Message Signs - Traffic and transportation solutions</li>
+                        <li>Industrial Displays - Robust information systems</li>
+                        <li>LED Display Solutions - High-visibility messaging systems</li>
+                        <li>Control Systems - Integrated management solutions</li>
+                    </ul>
+                    <div class="supplier-divider" aria-hidden="true"></div>
+                    <div class="supplier-iso">
+                        <span>ISO 9001:2015</span>
+                        <span>CE Certification</span>
+                        <span>EN 12966 Compliance</span>
+                        <span>Environmental Management System</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="supplier-box supplier-box--detailed">
+            <div class="supplier-top">
+                <img src="assets/pics/datamodul.png" alt="Data Modul logo" class="supplier-image">
+                <div>
+                    <h3 class="supplier-title">Data Modul</h3>
+                    <p class="supplier-description">As one of Europe's leading specialists in industrial display solutions, Data Modul has established itself as a premier provider of high-performance visualization systems. With decades of expertise in developing custom display solutions for maritime and defense applications, they deliver robust and reliable technology that meets the most demanding operational requirements.</p>
+                    <ul class="supplier-points">
+                        <li>Industrial Monitors - Robust solutions for ship bridges and defense</li>
+                        <li>Digital Signage - Professional display systems</li>
+                        <li>Interactive Displays - Touch-enabled solutions</li>
+                        <li>Custom Display Solutions - Tailored to specific requirements</li>
+                        <li>Marine-Certified Displays - DNV-GL certified monitors</li>
+                    </ul>
+                    <div class="supplier-divider" aria-hidden="true"></div>
+                    <div class="supplier-iso">
+                        <span>ISO 9001:2015</span>
+                        <span>DNV-GL Maritime</span>
+                        <span>Military Standards Compliance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="supplier-box supplier-box--detailed">
+            <div class="supplier-top">
+                <img src="assets/pics/lglogo.png" alt="LG logo" class="supplier-image">
+                <div>
+                    <h3 class="supplier-title">LG</h3>
+                    <p class="supplier-description">LG is a global leader in digital display technology, offering a comprehensive range of professional solutions. Their products combine innovative technology with reliability and energy efficiency.</p>
+                    <ul class="supplier-points">
+                        <li>Digital Signage - Professional display solutions</li>
+                        <li>LED Solutions - High-brightness display walls</li>
+                        <li>Commercial Displays - Professional-grade monitors</li>
+                        <li>Interactive Solutions - Touch-enabled displays</li>
+                        <li>Outdoor Displays - Weather-resistant screens</li>
+                    </ul>
+                    <div class="supplier-divider" aria-hidden="true"></div>
+                    <div class="supplier-iso">
+                        <span>ISO 9001:2015</span>
+                        <span>ISO 14001:2015</span>
+                        <span>Energy Star Certification</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="supplier-box supplier-box--detailed">
+            <div class="supplier-top">
+                <img src="assets/pics/conceptkiosk.png" alt="Concept Kiosk logo" class="supplier-image">
+                <div>
+                    <h3 class="supplier-title">Concept Kiosk</h3>
+                    <p class="supplier-description">Concept Kiosk delivers innovative self-service solutions designed for durability and reliability in both indoor and outdoor environments. Their products feature advanced protection against weather and vandalism.</p>
+                    <ul class="supplier-points">
+                        <li>Outdoor Kiosks - Weather-resistant information systems</li>
+                        <li>Indoor Kiosks - Elegant, user-friendly designs</li>
+                        <li>Custom Solutions - Tailored to specific requirements</li>
+                        <li>Weatherproof Displays - IP65/IP66 rated protection</li>
+                        <li>Vandal-Resistant Systems - Enhanced security features</li>
+                    </ul>
+                    <div class="supplier-divider" aria-hidden="true"></div>
+                    <div class="supplier-iso">
+                        <span>IP65/IP66 Ratings</span>
+                        <span>IK10 Impact Protection</span>
+                        <span>CE Certification</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-box">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="home.html" class="footer-heading-link">Home</a>
+                <a href="about.html">About us</a>
+                <a href="suppliers.html">Suppliers</a>
+                <a href="references.html">References</a>
+                <a href="sustainability.html">Sustainability</a>
+            </div>
+            <h3 class="footer-title">VideoSystem</h3>
+            <div class="footer-contact">
+                <a href="contact.html" class="footer-heading-link">Contact us</a>
+                <p>Address</p>
+                <p>Ovre Eikervei 83</p>
+                <p>3048 Drammen</p>
+                <a href="mailto:hakon@videosystem.no">hakon@videosystem.no</a>
+                <p>Tlf. (+47) 32 22 67 20</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-accreditations">Our Accreditations</div>
+    <div class="accreditations-container">
+        <img src="assets/pics/achilles-logo.png" alt="Achilles Global Energy Silver" class="accreditation-badge">
+        <img src="assets/pics/transq.png" alt="Achilles TransQ Silver" class="accreditation-badge">
+        <img src="assets/pics/ounce.png" alt="Achilles OUNCE Silver Plus" class="accreditation-badge">
+        <img src="assets/pics/antw.png" alt="Achilles Network Member" class="accreditation-badge">
+        <img src="assets/pics/komplett.png" alt="Komplett HMS" class="accreditation-badge">
+        <img src="assets/pics/magnet.png" alt="magnet jqs registered" class="accreditation-badge">
+        <img src="assets/pics/norsirk.png" alt="NORSIRK" class="accreditation-badge">
+    </div>
+    <div class="copyright">&copy; 2025 VideoSystem</div>
+</footer>
+</body>
+</html>

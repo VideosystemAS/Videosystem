@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Solutions — VideoSystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#071a2b;--panel:#06202a;--muted:#9fb4c8;--text:#e6f0f6;--accent:#2dd4bf}
+        html{scroll-behavior:smooth}
+        body{font-family:'Montserrat',Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;background:radial-gradient(circle at 20% 20%,rgba(45,212,191,0.08),transparent 22%),radial-gradient(circle at 80% 10%,rgba(255,255,255,0.05),transparent 24%),linear-gradient(180deg,#0f1c2c,#0b1624);color:var(--text);-webkit-font-smoothing:antialiased}
+        .site-header{position:relative;z-index:1100;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));border-bottom:1px solid rgba(45,212,191,0.25);backdrop-filter:blur(4px)}
+        .container{max-width:1100px;margin:0 auto;padding:0 20px}
+        .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+        .brand{font-weight:700;color:var(--accent);letter-spacing:0.2px;display:flex;align-items:center;gap:12px;margin-left:-3cm;--logo-scale:4.5}
+        .logo-link{position:relative;display:inline-block}
+        .logo-link::after{display:none}
+        .site-logo{height:84px;width:auto;display:block;object-fit:contain;border-radius:16px;filter:none}
+        .brand-text{font-size:20px;font-weight:700;color:var(--accent);letter-spacing:1px}
+        @media (max-width:900px){.site-logo{height:68px}.brand-text{font-size:18px}}
+        @media (max-width:700px){.site-logo{height:52px}.brand-text{font-size:16px}}
+        .nav-links{display:flex;gap:14px}
+        .nav-links a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all 160ms ease}
+        .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+        .nav-links .contact-nav{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.24);color:var(--text)}
+        .nav-links .contact-nav:hover{background:rgba(255,255,255,0.14);color:var(--text)}
+        .menu-toggle{display:none;background:transparent;border:0;color:var(--text);font-size:22px}
+        @media (max-width:700px){
+            .nav-links{position:absolute;left:12px;right:12px;top:64px;display:none;flex-direction:column;background:var(--panel);padding:10px;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+            .nav-links.show{display:flex}
+            .menu-toggle{display:block}
+        }
+        main.container{padding:40px 20px 64px}
+        .hero{padding:18px 0 24px;text-align:center}
+        .hero h1{margin:0 0 12px;font-size:32px;color:#eef3f9;font-weight:800}
+        .hero p{margin:0 auto;max-width:860px;color:#cdd9e6;line-height:1.7;font-size:18px}
+        .solutions-wrap{margin-top:20px;display:flex;flex-direction:column;gap:24px}
+        .solution-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 26px 24px;box-shadow:0 12px 32px rgba(3,7,18,0.36);backdrop-filter:blur(6px);display:flex;gap:18px;align-items:flex-start}
+        .solution-icon{flex:0 0 56px;width:56px;height:56px;border-radius:12px;background:rgba(93,169,255,0.08);border:1px solid rgba(93,169,255,0.24);display:flex;align-items:center;justify-content:center;color:#5da9ff}
+        .solution-body h2{margin:0 0 10px;font-size:26px;color:#f3f7fb;letter-spacing:0.2px}
+        .solution-sub{margin:0 0 16px;color:#d5e3f0;font-size:17px;line-height:1.6}
+        .solution-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;color:#dbe7f2;line-height:1.7}
+        .solution-list li strong{color:#f3f7fb;font-weight:700}
+        @media (max-width:760px){
+            .solution-card{flex-direction:column;padding:22px}
+            .solution-icon{width:48px;height:48px}
+            .solution-body h2{font-size:22px}
+        }
+        .site-footer{padding:20px 0 28px;margin-top:60px;margin-left:calc(-50vw + 50%);width:100vw;padding-left:20px;padding-right:20px;border-top:1px solid rgba(45,212,191,0.25);background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));backdrop-filter:blur(4px)}
+        .footer-box{max-width:1100px;margin:0 auto;background:transparent;border:none;border-radius:0;padding:0}
+        .footer-title{margin:0 0 20px 0;color:var(--text);font-size:16px;font-weight:700;grid-column:1/-1;justify-self:center;text-align:center}
+        .footer-content{display:grid;grid-template-columns:auto 1fr auto;justify-content:start;align-items:start;column-gap:80px;row-gap:12px;width:100%}
+        .footer-links{grid-column:1;grid-row:2}
+        .footer-contact{grid-column:3;grid-row:2;justify-self:start}
+        .footer-links,.footer-contact{display:grid;gap:4px}
+        .footer-links a,.footer-contact a{color:var(--muted);text-decoration:none;font-size:16px}
+        .footer-heading-link{color:var(--text) !important}
+        .footer-links a:hover,.footer-contact a:hover{color:var(--text)}
+        .footer-contact{text-align:left}
+        .footer-contact p{margin:0;color:var(--muted);font-size:16px}
+        .footer-accreditations{text-align:center;color:var(--text);font-size:16px;font-weight:600;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.02)}
+        .accreditations-container{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+        .accreditation-badge{max-height:80px;max-width:120px;width:auto;height:auto;opacity:1;transition:all 300ms ease;cursor:pointer}
+        .accreditation-badge:hover{transform:scale(1.02);filter:drop-shadow(0 0 8px rgba(45,212,191,0.5)) drop-shadow(0 0 16px rgba(45,212,191,0.25))}
+        .copyright{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.02);transition:color 180ms ease,text-shadow 180ms ease}
+        .copyright:hover{color:var(--text);text-shadow:0 0 8px rgba(45,212,191,0.5),0 0 18px rgba(45,212,191,0.28)}
+        @media (max-width:700px){.footer-content{grid-template-columns:1fr;gap:14px}}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+        <div class="brand">
+            <a href="home.html" aria-label="Go to home page" class="logo-link">
+                <img src="assets/pics/logopng.png" alt="Videosystem AS logo" class="site-logo" id="siteLogo">
+            </a>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+            <div id="primary-navigation" class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="suppliers.html">Suppliers</a>
+                <a href="references.html">References</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="contact.html" class="contact-nav">Contact us</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <h1>Our Solutions</h1>
+        <p>Delivering cutting-edge visualization and control room solutions tailored to your needs.</p>
+    </section>
+
+    <section class="solutions-wrap">
+        <article class="solution-card" aria-label="Control Room Video Walls">
+            <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                    <path d="M8 21h8"></path>
+                    <path d="M12 17v4"></path>
+                </svg>
+            </div>
+            <div class="solution-body">
+                <h2>Control Room Video Walls</h2>
+                <p class="solution-sub">State-of-the-art visualization solutions tailored for 24/7 control room environments.</p>
+                <ul class="solution-list">
+                    <li><strong>Rear Projection Laser Walls</strong> – Unmatched image quality and reliability with seamless displays suited for mission-critical environments; ideal for 24/7 operations.</li>
+                    <li><strong>LED Video Walls</strong> – High-brightness, energy-efficient displays with superior viewing angles, perfect for large-scale installations and varying ambient light.</li>
+                    <li><strong>LCD Video Walls</strong> – Ultra-narrow bezel displays delivering crisp, detailed imagery with excellent color accuracy for standard control rooms and collaborative spaces.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="solution-card" aria-label="Custom Control Room Solutions">
+            <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.33 1.1V21a2 2 0 1 1-4 0v-.1a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1.1-.33H7a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1V15a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1-.33H7a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1V7a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1-.33H7a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1V3a2 2 0 1 1 4 0v.1a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1 .33H15a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.33 1V9a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1 .33H15a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.33 1V15a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1 .33H15a2 2 0 0 1 1.82 2.67l-.06.06a1.65 1.65 0 0 0-.33 1.82Z"></path>
+                </svg>
+            </div>
+            <div class="solution-body">
+                <h2>Custom Control Room Solutions</h2>
+                <p class="solution-sub">Tailored control room solutions designed to meet your specific operational requirements.</p>
+                <ul class="solution-list">
+                    <li>Every control room is unique. We collaborate closely with you to capture operational needs, workflow patterns, and organizational goals.</li>
+                    <li>We consider room dimensions, viewing distances, ambient lighting, and ergonomic requirements to design the optimal setup for your control room.</li>
+                    <li>Our solutions integrate seamlessly with existing systems and can scale to support future expansion.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="solution-card" aria-label="Digital Signage Solutions">
+            <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                    <path d="M7 21h10"></path>
+                    <path d="M12 17v4"></path>
+                    <path d="M8 3l2 2"></path>
+                    <path d="M16 3l-2 2"></path>
+                </svg>
+            </div>
+            <div class="solution-body">
+                <h2>Digital Signage Solutions</h2>
+                <p class="solution-sub">Comprehensive digital signage solutions for dynamic content delivery.</p>
+                <ul class="solution-list">
+                    <li>Advanced display technologies including high-brightness screens for outdoor use, interactive touch displays for engaging user experiences, and ultra-high-resolution panels for detailed content.</li>
+                    <li>Robust, commercial-grade systems designed for 24/7 operation with automatic brightness adjustment, advanced thermal management, and remote monitoring.</li>
+                    <li>Specialized options such as weatherproof enclosures, ultra-wide stretched displays, and video walls for impactful visual communications.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="solution-card" aria-label="Meeting and Conference Solutions">
+            <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="7" r="3"></circle>
+                    <circle cx="17" cy="7" r="3"></circle>
+                    <path d="M2 21a7 7 0 0 1 14 0"></path>
+                    <path d="M12 15a5 5 0 0 1 10 0"></path>
+                </svg>
+            </div>
+            <div class="solution-body">
+                <h2>Meeting & Conference Solutions</h2>
+                <p class="solution-sub">Advanced collaboration and presentation systems for modern workspaces.</p>
+                <ul class="solution-list">
+                    <li>State-of-the-art meeting room setups with wireless presentation systems, video conferencing equipment, and interactive displays for enhanced collaboration.</li>
+                    <li>Professional AV integration delivering crystal-clear sound and high-quality video for both in-person and hybrid meetings.</li>
+                    <li>Flexible solutions that scale from small meeting rooms to large conference facilities, ensuring consistent user experience across your organization.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="solution-card" aria-label="Professional AV Equipment">
+            <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                    <path d="M7 17l-2 4"></path>
+                    <path d="M17 17l2 4"></path>
+                    <path d="M12 8h.01"></path>
+                    <path d="M16 8h.01"></path>
+                    <path d="M8 8h.01"></path>
+                </svg>
+            </div>
+            <div class="solution-body">
+                <h2>Professional AV Equipment</h2>
+                <p class="solution-sub">Complete range of professional audio-visual equipment for diverse applications.</p>
+                <ul class="solution-list">
+                    <li>High-performance processors and controllers for seamless content management and display control across multiple screens and video walls.</li>
+                    <li>Professional-grade audio systems ensuring crystal-clear sound distribution in control rooms, meeting spaces, and conference facilities.</li>
+                    <li>Comprehensive mounting solutions, accessories, and infrastructure components to ensure reliable and professional installations.</li>
+                </ul>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-box">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="home.html" class="footer-heading-link">Home</a>
+                <a href="about.html">About us</a>
+                <a href="suppliers.html">Suppliers</a>
+                <a href="references.html">References</a>
+                <a href="sustainability.html">Sustainability</a>
+            </div>
+            <h3 class="footer-title">VideoSystem</h3>
+            <div class="footer-contact">
+                <a href="#" class="footer-heading-link">Contact us</a>
+                <p>Address</p>
+                <p>Øvre Eikervei 83</p>
+                <p>3048 Drammen</p>
+                <a href="mailto:hakon@videosystem.no">hakon@videosystem.no</a>
+                <p>Tlf. (+47) 32 22 67 20</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-accreditations">Our Accreditations</div>
+    <div class="accreditations-container">
+        <img src="assets/pics/achilles-logo.png" alt="Achilles Global Energy Silver" class="accreditation-badge">
+        <img src="assets/pics/transq.png" alt="Achilles TransQ Silver" class="accreditation-badge">
+        <img src="assets/pics/ounce.png" alt="Achilles OUNCE Silver Plus" class="accreditation-badge">
+        <img src="assets/pics/antw.png" alt="Achilles Network Member" class="accreditation-badge">
+        <img src="assets/pics/komplett.png" alt="Komplett HMS" class="accreditation-badge">
+        <img src="assets/pics/magnet.png" alt="magnet jqs registered" class="accreditation-badge">
+        <img src="assets/pics/norsirk.png" alt="NORSIRK" class="accreditation-badge">
+    </div>
+    <div class="copyright">&copy; 2025 VideoSystem</div>
+</footer>
+
+<script>
+    (function(){
+        const btn = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('primary-navigation');
+        btn.addEventListener('click', function(){
+            const open = nav.classList.toggle('show');
+            btn.setAttribute('aria-expanded', open);
+        });
+    })();
+    (function(){
+        const logo = document.getElementById('siteLogo');
+        const fallback = document.getElementById('logoFallback');
+        const brandText = document.getElementById('brandText');
+        if(!logo || !brandText || !fallback) return;
+        function showImage(){
+            logo.style.opacity = '1';
+            logo.style.display = 'block';
+            fallback.style.display = 'none';
+            brandText.style.display = 'none';
+        }
+        function showFallback(){
+            logo.style.opacity = '0.01';
+            logo.style.display = 'none';
+            fallback.style.display = 'inline-block';
+            brandText.style.display = 'none';
+        }
+        function updateLogoVisibility(){
+            if(logo.complete && logo.naturalWidth && logo.naturalWidth>1){
+                showImage();
+            } else {
+                showFallback();
+            }
+        }
+        logo.addEventListener('load', showImage);
+        logo.addEventListener('error', showFallback);
+        setTimeout(updateLogoVisibility, 50);
+    })();
+</script>
+</body>
+</html>
